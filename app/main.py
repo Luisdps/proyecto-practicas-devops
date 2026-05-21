@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv
 from app.database import client
-from app.routes import clientes, equipos, telemetria, alertas
+from app.routes import clientes, equipos, telemetria, alertas, dashboard
 
 load_dotenv()
 
@@ -11,6 +11,7 @@ app.include_router(clientes.router)
 app.include_router(equipos.router)
 app.include_router(telemetria.router)
 app.include_router(alertas.router)
+app.include_router(dashboard.router)
 
 @app.on_event("startup")
 async def startup_db():
